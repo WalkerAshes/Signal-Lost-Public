@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIGNAL LOST</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c1220'/><path d='M16 28V13M10 28l6-15 6 15' stroke='%239fb2cf' stroke-width='1.6' fill='none'/><circle cx='16' cy='9' r='3' fill='%23ffb35c'/></svg>">
+  <script type="module" crossorigin src="./assets/index-C6goc3fA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/physics-Bk9zrqjz.js">
+  <link rel="modulepreload" crossorigin href="./assets/render-AwSEXnUz.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CI4QkV2e.css">
+</head>
+<body data-state="loading">
+<canvas id="view" aria-label="SIGNAL LOST game view"></canvas>
+<div id="fade"></div>
+<div id="hud"><div id="dot"></div><div id="prompt" role="status"></div><div id="task" role="status"></div><div id="line" role="status" aria-live="polite"></div><div id="page" class="sheet" role="document"><h2 id="page-title"></h2><div id="page-body"></div><p id="page-sign"></p><p class="close" id="page-foot"></p></div>
+<div id="map" aria-label="Expedition map"><div id="paper"><canvas id="sheet"></canvas><canvas id="marks"></canvas></div><p class="close"><span id="turn"><kbd>E</kbd>Other sheet</span><span><kbd>Right button</kbd>Look closer</span><kbd>M</kbd>Fold the map</p></div>
+<div id="end"><b></b><span></span></div><div id="caption" role="status"></div><div id="title"></div><pre id="stats" hidden></pre></div>
+<main id="menu">
+  <h1>Signal Lost</h1>
+  <p id="tag">The station on the far ridge stopped transmitting eleven days ago. Tonight something is still keeping time.</p>
+  <div id="load"><i id="bar"></i></div>
+  <button id="start" disabled><span id="resume">Begin</span></button>
+  <p id="more"><button id="back" type="button">Return to the last safe place</button><button id="anew" type="button">Start over</button></p>
+  <p id="warn" hidden></p><p id="fatal"></p>
+  <dl id="keys">
+    <div><dt>W A S D</dt><dd>Walk</dd></div><div><dt>Shift</dt><dd>Walk faster</dd></div><div><dt>Space</dt><dd>Jump</dd></div><div><dt>Mouse</dt><dd>Look</dd></div>
+    <div><dt>E <i>or</i> left button</dt><dd>Use, read, take</dd></div><div><dt>Right button, held</dt><dd>Look closer</dd></div>
+    <div><dt>R</dt><dd>Raise or stow the receiver</dd></div><div><dt>M</dt><dd>Map</dd></div><div><dt>N</dt><dd>Notebook: what to do, and papers found</dd></div><div><dt>F</dt><dd>Flashlight</dd></div><div><dt>Esc</dt><dd>Pause</dd></div>
+  </dl>
+  <form id="opts" onsubmit="return false">
+    <label>Volume <input id="vol" type="range" min="0" max="1" step="0.01"></label>
+    <label>Mouse speed <input id="sens" type="range" min="0.3" max="2.5" step="0.05"></label>
+    <label>Graphics <select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+    <label><input id="bob" type="checkbox"> Walking sway</label>
+    <details><summary>Advanced</summary>
+      <label>Time of day <select id="hour"><option value="story">Follows the journey (recommended)</option><option value="sunset">Always sunset</option><option value="blue">Always blue hour</option><option value="night">Always night</option></select></label>
+      <label>Frame rate <select id="cap"><option value="0">As fast as the screen</option><option value="120">At most 120</option><option value="60">At most 60</option><option value="30">At most 30</option></select></label>
+      <label>Resolution <select id="res"><option value="1">Full</option><option value="0.85">85 %</option><option value="0.7">70 %</option><option value="0.5">50 %</option></select></label>
+      <span>F3 shows frame rate and graphics load.</span>
+    </details>
+  </form>
+  <p id="gpu"></p>
+</main>
+<section id="coda" aria-label="The end">
+  <h2 id="coda-title"></h2><p id="coda-by"></p>
+  <ul id="coda-facts"></ul><dl id="coda-lines"></dl>
+  <p id="coda-close"></p>
+  <div><button id="on" type="button">Continue exploring</button><button id="quit" type="button">Main menu</button><a href="licences.txt" target="_blank" rel="noopener">Licences</a></div>
+</section>
+</body>
+</html>

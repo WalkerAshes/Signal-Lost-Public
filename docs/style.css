@@ -1,0 +1,107 @@
+/* Colours are taken from the game's own evening: night blue, snow light, lamp light. */
+:root {
+  --night: #0a101b;
+  --slate: #141d2c;
+  --line: #2a3850;
+  --snow: #edf1f7;
+  --mist: #aab8cd;
+  --lamp: #ffbd78;
+  --edge: max(clamp(20px, 6vw, 112px), (100vw - 1440px) / 2);
+  color-scheme: dark;
+  font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); scroll-behavior: smooth; }
+body { margin: 0; color: var(--snow); font-size: clamp(17px, 1.05vw + 4px, 20px); line-height: 1.6; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--snow); text-underline-offset: 0.25em; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: var(--lamp); }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 4px; border-radius: 3px; }
+
+.hero { position: relative; min-height: min(100svh, 62vw); display: grid; align-items: center; isolation: isolate; overflow: hidden; }
+.view { position: absolute; inset: 0; z-index: -1; }
+.view img { width: 100%; height: 100%; object-fit: cover; object-position: 34% 30%; }
+/* The picture runs out into the page. */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0a101b00 62%, var(--night)), linear-gradient(90deg, #0a101b00 38%, #0a101b80 78%); }
+.words { margin-left: 41.5%; padding: 24px clamp(20px, 6vw, 112px) 24px 0; max-width: 1180px; }
+h1 { margin: 0; }
+h1 img { width: 100%; }
+.tag { margin: 0.9em 0 1.5em; font-size: clamp(20px, 2.1vw, 38px); line-height: 1.25; letter-spacing: 0.02em; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: 0; }
+.play { display: inline-block; padding: 0.78em 1.5em 0.74em; background: var(--lamp); color: #1c1208; font-size: 1.12em; font-weight: 600; line-height: 1.2; text-decoration: none; border-radius: 3px; }
+.play:hover { background: #ffd09c; }
+.watch { padding: 0.7em 0; font-size: 1.05em; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; }
+.need { margin: 1.3em 0 0; max-width: 46ch; font-size: 0.88em; }
+.phone { display: none; }
+
+main > section { padding: clamp(44px, 7vw, 104px) var(--edge) 0; }
+.story { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(20px, 5vw, 80px); align-items: start; }
+.story p { margin: 0 0 1em; max-width: 62ch; }
+.story div { color: #cdd7e6; }
+.lead { font-size: clamp(24px, 2.35vw, 38px); font-weight: 300; line-height: 1.32; text-wrap: balance; }
+
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.film p, figcaption { margin: 0.7em 0 0; color: var(--mist); font-size: 0.86em; }
+
+.places { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(20px, 2.4vw, 36px) clamp(12px, 1.5vw, 24px); }
+figure { margin: 0; grid-column: span 2; }
+figure:first-child { grid-column: 1 / -1; }
+figure img { width: 100%; }
+
+.kit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+h2 { margin: 0 0 0.6em; font-size: clamp(22px, 1.8vw, 30px); font-weight: 400; line-height: 1.2; }
+.kit ul { margin: 0 0 1.2em; padding: 0; list-style: none; }
+.kit li { padding: 0.6em 0; border-top: 1px solid var(--line); }
+.kit p { margin: 0; color: var(--mist); }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 11em 1fr; align-items: center; padding: 0.42em 0; border-top: 1px solid var(--line); }
+dd { margin: 0; }
+kbd { display: inline-block; min-width: 1.9em; margin-right: 0.3em; padding: 0.12em 0.5em 0.06em; background: var(--slate); border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: 0.86em; text-align: center; }
+
+.last { text-align: center; }
+/* Four marks, and a gap: what the recorder in the valley has been writing for eleven days. */
+.count { display: flex; justify-content: center; gap: 26px; margin: 0 0 40px; }
+.count i { width: 3px; height: 34px; background: var(--mist); }
+.count i:last-child { background: repeating-linear-gradient(#55657f 0 4px, #0000 4px 10px); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 60px; margin-top: clamp(56px, 8vw, 120px); padding: 36px var(--edge) 48px; border-top: 1px solid var(--line); color: var(--mist); font-size: 0.9em; }
+footer p { margin: 0; max-width: 52ch; }
+footer strong { color: var(--snow); font-weight: 400; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: start; }
+
+/* Upright and narrow screens: the mast above, the words below it. */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .hero { min-height: 100svh; align-items: end; }
+  .view img { object-position: 50% 0; }
+  .hero::after { background: linear-gradient(#0a101b00 34%, #0a101bd9 66%, var(--night) 92%); }
+  .words { margin: 0; padding: 46svh var(--edge) 28px; max-width: none; }
+  .tag { margin: 0.7em 0 1.1em; }
+}
+@media (max-width: 860px) {
+  .story, .kit { grid-template-columns: 1fr; }
+  .places { grid-template-columns: 1fr; }
+  figure { grid-column: auto; }
+  dl div { grid-template-columns: 9.5em 1fr; }
+}
+/* Touch and no mouse: say what the game needs before offering it, and put the trailer first. */
+@media (hover: none) and (pointer: coarse) {
+  .phone { display: block; margin: 0 0 1.3em; padding-left: 14px; border-left: 3px solid var(--lamp); max-width: 44ch; }
+  .need { display: none; }
+  .go { flex-direction: column-reverse; align-items: stretch; text-align: center; max-width: 420px; }
+  .go .watch { padding: 0.78em 1.5em; background: var(--lamp); color: #1c1208; font-size: 1.12em; font-weight: 600; line-height: 1.2; text-decoration: none; border-radius: 3px; }
+  .play, .last .play { background: none; color: var(--snow); border: 1px solid #55657f; font-weight: 400; }
+}
+/* Little height: a small phone, or one lying on its side. */
+@media (hover: none) and (max-height: 700px) {
+  .words { padding-top: 32svh; padding-bottom: 18px; font-size: 15px; line-height: 1.45; }
+  .tag { margin: 0.6em 0 0.8em; font-size: 19px; }
+  .phone { margin-bottom: 1em; }
+  .go { gap: 10px; }
+}
+@media (hover: none) and (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .hero { min-height: 100svh; }
+  .words { padding-top: 14px; }
+  .go { flex-direction: row-reverse; justify-content: flex-end; max-width: none; }
+  .go a, .go .watch { padding: 0.7em 1em; font-size: 1em; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
